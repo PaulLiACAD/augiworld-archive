@@ -112,7 +112,7 @@
 <footer><div class="wrap">© Paul Li · Article titles and publication details are provided for identification. AUGIWORLD and AUGI are referenced for publication attribution; this is an independent, unofficial archive.</div></footer>
 <script>
 const input = document.getElementById('search');
-const cards = [...document.querySelectorAll('.article')];
+const cards = [...document.querySelectorAll('#articles .article')];
 const count = document.getElementById('count');
 
 input.addEventListener('input', () => {
@@ -123,12 +123,12 @@ input.addEventListener('input', () => {
         const text = (c.dataset.search || c.textContent).toLowerCase();
         const show = text.includes(q);
 
-        c.hidden = !show;
+        c.style.display = show ? 'flex' : 'none';
+
         if (show) n++;
     });
 
-    if (count) {
-        count.textContent = n + ' of ' + cards.length + ' articles shown';
-    }
+    count.textContent = n + ' of ' + cards.length + ' articles shown';
 });
-</script></body></html>
+</script>
+</body></html>
