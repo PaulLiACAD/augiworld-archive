@@ -111,10 +111,12 @@
       <div class="meta">By Paul Li · <a href="articles/2020-10.html">Article details →</a></div>
     </article></section></main>
 <footer><div class="wrap">© Paul Li · Article titles and publication details are provided for identification. AUGIWORLD and AUGI are referenced for publication attribution; this is an independent, unofficial archive.</div></footer>
+
 <script>
 const input = document.getElementById('search');
 const cards = [...document.querySelectorAll('#articles .article')];
 const count = document.getElementById('count');
+const resetButton = document.getElementById('reset-search');
 
 input.addEventListener('input', () => {
     const q = input.value.trim().toLowerCase();
@@ -131,10 +133,13 @@ input.addEventListener('input', () => {
 
     count.textContent = n + ' of ' + cards.length + ' articles shown';
 });
-</script>
-document.getElementById('reset-search').addEventListener('click', () => {
+
+resetButton.addEventListener('click', () => {
     input.value = '';
     input.dispatchEvent(new Event('input'));
     input.focus();
 });
-</body></html>
+</script>
+</body>
+</html>
+
