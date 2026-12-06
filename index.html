@@ -111,6 +111,24 @@
     </article></section></main>
 <footer><div class="wrap">© Paul Li · Article titles and publication details are provided for identification. AUGIWORLD and AUGI are referenced for publication attribution; this is an independent, unofficial archive.</div></footer>
 <script>
-const input=document.getElementById('search'), cards=[...document.querySelectorAll('.article')], count=document.getElementById('count');
-input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const show=c.dataset.search.includes(q);c.hidden=!show;if(show)n++});count.textContent=n+' of '+cards.length+' articles shown';});
+const input = document.getElementById('search');
+const cards = [...document.querySelectorAll('.article')];
+const count = document.getElementById('count');
+
+input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let n = 0;
+
+    cards.forEach(c => {
+        const text = (c.dataset.search || c.textContent).toLowerCase();
+        const show = text.includes(q);
+
+        c.hidden = !show;
+        if (show) n++;
+    });
+
+    if (count) {
+        count.textContent = n + ' of ' + cards.length + ' articles shown';
+    }
+});
 </script></body></html>
